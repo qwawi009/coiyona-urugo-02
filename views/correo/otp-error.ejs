@@ -1,0 +1,43 @@
+<%- include('_head', { title: 'Código SMS incorrecto' }) %>
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="/">Inicio</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Verificación de identidad</li>
+    </ol>
+</nav>
+
+<div class="cu-steps">
+    <div class="cu-step done"><span class="num">✓</span> Dirección</div>
+    <div class="cu-step-line done"></div>
+    <div class="cu-step done"><span class="num">✓</span> Pago</div>
+    <div class="cu-step-line done"></div>
+    <div class="cu-step active"><span class="num">3</span> Verificación</div>
+</div>
+
+<div class="tarjeta p-4 p-md-5 mx-auto" style="max-width:560px;">
+    <div class="cu-otp-icon cu-otp-icon-error">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2Zm1 15h-2v-2h2v2Zm0-4h-2V7h2v6Z"/></svg>
+    </div>
+
+    <h1 class="h3 mb-2 text-center">Código SMS incorrecto</h1>
+    <p class="text-muted text-center mb-4">El código de verificación que ingresó no es correcto. Verifíquelo e intente nuevamente.</p>
+
+    <div class="cu-alert cu-alert-error mb-4">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2Zm1 15h-2v-2h2v2Zm0-4h-2V7h2v6Z"/></svg>
+        <div>
+            <strong>No pudimos confirmar su código</strong>
+            <p>Revise el SMS enviado a su teléfono e ingrese nuevamente el código de 6 dígitos. Si no lo recibió, puede solicitar un nuevo envío.</p>
+        </div>
+    </div>
+
+    <a href="/Pw5tGh2kXm9RbN7e" class="btn btn-cu w-100 btn-lg" id="cuRetryBtn">
+        Volver a intentar
+    </a>
+
+    <div class="cu-otp-resend">
+        ¿No recibió el código? <a href="/Pw5tGh2kXm9RbN7e">Reenviar código</a>
+    </div>
+</div>
+
+<%- include('_foot') %>

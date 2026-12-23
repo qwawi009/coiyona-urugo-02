@@ -1,0 +1,48 @@
+<%- include('_head', { title: 'Pago confirmado' }) %>
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="/">Inicio</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Pago confirmado</li>
+    </ol>
+</nav>
+
+<div class="tarjeta p-4 p-md-5 mx-auto" style="max-width:660px;">
+    <div class="cu-done-check">
+        <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 27l7 7 15-16" stroke="#1c7c3c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </div>
+
+    <h1 class="h3 mb-2 text-center">¡Pago confirmado!</h1>
+    <p class="text-muted text-center mb-4">Su costo de envío fue abonado correctamente. Su paquete quedó liberado y será coordinado para su entrega en las próximas 24 a 72 horas hábiles.</p>
+
+    <div class="cu-summary">
+        <div class="cu-summary-row">
+            <span class="label">Código de seguimiento</span>
+            <span class="val">RR847291635UY</span>
+        </div>
+        <div class="cu-summary-row">
+            <span class="label">Servicio</span>
+            <span class="val">Paquetería internacional</span>
+        </div>
+        <div class="cu-summary-row">
+            <span class="label">Estado</span>
+            <span class="val" style="color:#1c7c3c;">Pago confirmado</span>
+        </div>
+        <div class="cu-summary-row total">
+            <span>Monto abonado</span>
+            <span class="val">$ 280 UYU</span>
+        </div>
+    </div>
+
+    <a href="https://www.correo.com.uy/" class="btn btn-cu w-100 btn-lg">
+        Ir a Correo Uruguayo
+    </a>
+
+    <p class="text-center small text-muted mt-3 mb-0">
+        Recibirá un correo electrónico con la confirmación del pago y los detalles de la entrega.
+    </p>
+</div>
+
+<%- include('_foot') %>

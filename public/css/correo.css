@@ -1,0 +1,168 @@
+﻿/* ============================================================
+   Correo Uruguayo - estilos (basados en correo.com.uy)
+   ============================================================ */
+
+@font-face { font-family: "Source Sans Pro"; font-weight: 400; font-display: swap; src: url(/fonts/source-sans-400.woff2) format("woff2"); }
+@font-face { font-family: "Source Sans Pro"; font-weight: 600; font-display: swap; src: url(/fonts/source-sans-600.woff2) format("woff2"); }
+@font-face { font-family: "Source Sans Pro"; font-weight: 700; font-display: swap; src: url(/fonts/source-sans-700.woff2) format("woff2"); }
+
+:root {
+  --correo-celeste: #00a7e6;
+  --correo-azul: #01579b;
+  --correo-amarillo: #ffd600;
+  --bs-body-font-family: "Source Sans Pro", sans-serif;
+  --bs-body-bg: #f1f1f1;
+  --bs-body-color: #000;
+  --bs-link-color-rgb: 18, 77, 152;
+  --bs-link-hover-color-rgb: 1, 87, 155;
+}
+
+body {
+  font-family: "Source Sans Pro", sans-serif;
+  background: #f1f1f1;
+  color: #000;
+}
+
+a { color: #124d98; }
+a:hover { color: var(--correo-azul); }
+
+/* Encabezado real */
+.encabezado { background: var(--correo-celeste); border-bottom: 1rem solid var(--correo-azul); }
+.encabezado .container { padding-top: .25rem; padding-bottom: .25rem; }
+.encabezado a { display: inline-block; line-height: 0; }
+
+/* Tarjeta real */
+.tarjeta { background: #fff; border-top: 4px solid var(--correo-amarillo); box-shadow: 1px 2px 3px rgba(0,0,0,.3); }
+.tarjeta h1 { color: var(--correo-azul); }
+
+/* Pie real */
+.pie { background: var(--correo-azul); color: #fff; }
+.pie a { color: #fff; }
+.pie address { font-style: normal; line-height: 1.5; }
+.pie .row-pie { display: flex; align-items: flex-start; gap: 1rem; }
+
+/* Servicios (home real) */
+.servicio:hover { background: #f7fbfe; }
+.logo { height: 110px; display: flex; align-items: center; justify-content: center; padding: 1rem; border-bottom: 1px solid #e6e6e6; }
+.logo img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
+.logo-celeste { background: #00a7e6; }
+
+.breadcrumb { --bs-breadcrumb-divider: '>'; }
+
+/* ============================================================
+   Formularios (flujo de pago de envío)
+   ============================================================ */
+.cu-field { margin-bottom: 1rem; }
+.cu-field label { display: block; font-weight: 600; margin-bottom: .35rem; color: #333; }
+.cu-field label .req { color: #c1272d; }
+.cu-field input, .cu-field select {
+  width: 100%; padding: .6rem .75rem;
+  border: 1px solid #b3b3b3; border-radius: .25rem;
+  font-size: 1rem; font-family: inherit; color: #000; background: #fff;
+  outline: none;
+}
+.cu-field input:focus, .cu-field select:focus {
+  border-color: var(--correo-azul); box-shadow: 0 0 0 .2rem rgba(1,87,155,.15);
+}
+.cu-field input.invalid { border-color: #c1272d; }
+.cu-field .err { display: none; color: #c1272d; font-size: .85rem; margin-top: .25rem; font-weight: 600; }
+.cu-field.has-error .err { display: block; }
+.cu-row { display: flex; flex-wrap: wrap; gap: .75rem; }
+.cu-row > .cu-field { flex: 1 1 140px; }
+
+/* Resumen de pago */
+.cu-summary { background: #f7fbfe; border: 1px solid #d6e6f2; border-radius: .25rem; padding: 1rem 1.15rem; margin-bottom: 1.25rem; }
+.cu-summary-row { display: flex; justify-content: space-between; align-items: center; padding: .45rem 0; font-size: .95rem; color: #333; }
+.cu-summary-row + .cu-summary-row { border-top: 1px dashed #c9dceb; }
+.cu-summary-row .label { color: #595959; }
+.cu-summary-row .val { font-weight: 600; }
+.cu-summary-row.total { font-weight: 700; color: var(--correo-azul); font-size: 1.1rem; border-top: 2px solid #c9dceb; margin-top: .25rem; padding-top: .75rem; }
+.cu-summary-row.total .val { color: var(--correo-azul); font-size: 1.35rem; }
+
+/* Pasos */
+.cu-steps { display: flex; align-items: center; justify-content: center; gap: .5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.cu-step { display: flex; align-items: center; gap: .4rem; font-size: .85rem; font-weight: 600; color: #808080; }
+.cu-step .num { width: 26px; height: 26px; border-radius: 50%; background: #d9d9d9; color: #595959; display: flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 700; }
+.cu-step.active { color: var(--correo-azul); }
+.cu-step.active .num { background: var(--correo-azul); color: #fff; }
+.cu-step.done { color: #1c7c3c; }
+.cu-step.done .num { background: #1c7c3c; color: #fff; }
+.cu-step-line { width: 34px; height: 2px; background: #d9d9d9; border-radius: 2px; }
+.cu-step-line.done { background: #1c7c3c; }
+
+/* Aviso */
+.cu-alert { display: flex; gap: .75rem; align-items: flex-start; background: #fff9db; border: 1px solid #ffe680; border-left: 5px solid var(--correo-amarillo); padding: .9rem 1rem; border-radius: .25rem; margin-bottom: 1.25rem; }
+.cu-alert svg { flex: 0 0 22px; width: 22px; height: 22px; fill: #b38f00; margin-top: 2px; }
+.cu-alert strong { display: block; color: #7a6300; margin-bottom: .15rem; }
+.cu-alert p { margin: 0; font-size: .95rem; color: #6b5a2b; line-height: 1.5; }
+
+/* Paquete */
+.cu-package { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+.cu-package-icon { width: 88px; height: 88px; flex: 0 0 88px; border-radius: 50%; background: #eef7fc; display: flex; align-items: center; justify-content: center; border: 2px solid var(--correo-celeste); }
+.cu-package-icon img { width: 56px; height: 56px; }
+.cu-status-pill { display: inline-flex; align-items: center; gap: .5rem; background: #fff4cc; color: #7a5c00; font-size: .85rem; font-weight: 700; padding: .35rem .8rem; border-radius: 30px; border: 1px solid #ffe680; }
+.cu-status-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: #d4a700; }
+
+/* Selector de metodo de pago */
+.cu-pay-methods { display: flex; gap: .75rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+.cu-pay-method { flex: 1 1 150px; border: 1px solid #b3b3b3; border-radius: .25rem; padding: .8rem .6rem; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: .4rem; background: #fff; font-size: .85rem; font-weight: 600; color: #333; transition: all .15s; }
+.cu-pay-method:hover { border-color: var(--correo-celeste); }
+.cu-pay-method.selected { border-color: var(--correo-azul); background: #eaf6fc; color: var(--correo-azul); box-shadow: 0 0 0 2px rgba(1,87,155,.15); }
+.cu-pay-method svg { width: 30px; height: 30px; fill: var(--correo-azul); }
+.cu-pay-method .brand { font-size: .72rem; color: #808080; font-weight: 400; }
+
+/* Tarjeta */
+.cu-card-input-wrap { position: relative; }
+.cu-card-input-wrap svg { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 26px; height: 18px; }
+
+/* OTP */
+.cu-otp-icon { width: 84px; height: 84px; margin: 0 auto 1.25rem; border-radius: 50%; background: #eaf6fc; border: 2px solid var(--correo-celeste); display: flex; align-items: center; justify-content: center; }
+.cu-otp-icon svg { width: 44px; height: 44px; fill: var(--correo-azul); }
+.cu-otp-boxes { display: flex; justify-content: center; gap: .5rem; margin: .5rem 0 1.25rem; }
+.cu-otp-boxes input { width: 48px; height: 58px; text-align: center; font-size: 1.5rem; font-weight: 700; font-family: inherit; border: 2px solid #b3b3b3; border-radius: .25rem; outline: none; color: var(--correo-azul); background: #fff; }
+.cu-otp-boxes input:focus { border-color: var(--correo-azul); box-shadow: 0 0 0 .2rem rgba(1,87,155,.15); }
+.cu-otp-boxes input.filled { background: #eaf6fc; border-color: var(--correo-celeste); }
+.cu-otp-info { text-align: center; font-size: .95rem; color: #595959; line-height: 1.6; margin-bottom: 1.25rem; }
+.cu-otp-resend { text-align: center; font-size: .9rem; color: #595959; margin-top: 1rem; }
+.cu-otp-resend a { color: var(--correo-celeste); font-weight: 600; text-decoration: none; }
+.cu-otp-timer { font-size: .85rem; color: #595959; text-align: center; margin-top: .5rem; }
+.cu-otp-timer strong { color: var(--correo-azul); }
+
+/* Done */
+.cu-done-check { width: 86px; height: 86px; margin: 0 auto 1.25rem; border-radius: 50%; background: #e6f6ee; border: 2px solid #1c7c3c; display: flex; align-items: center; justify-content: center; }
+.cu-done-check svg { width: 44px; height: 44px; stroke: #1c7c3c; }
+
+/* OTP error */
+.cu-otp-icon-error { background: #fdecea; border-color: #c1272d; }
+.cu-otp-icon-error svg { fill: #c1272d; }
+
+/* Compact total row on intro */
+.cu-alert-error { background: #fdecea; border-color: #f3c2c5; border-left: 5px solid #c1272d; }
+.cu-alert-error svg { fill: #c1272d; }
+.cu-alert-error strong { color: #9d1f24; }
+.cu-alert-error p { color: #7a2226; }
+.cu-compact-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+.cu-compact-total { font-size: .92rem; color: #595959; }
+.cu-compact-total strong { color: var(--correo-azul); font-size: 1.1rem; margin-left: .3rem; }
+
+/* Loader */
+.cu-loader { display: none; position: fixed; inset: 0; background: rgba(255,255,255,.85); z-index: 9999; align-items: center; justify-content: center; flex-direction: column; gap: 1rem; }
+.cu-loader.show { display: flex; }
+.cu-spinner { width: 44px; height: 44px; border: 4px solid #d6e6f2; border-top-color: var(--correo-azul); border-radius: 50%; animation: cuSpin .9s linear infinite; }
+@keyframes cuSpin { to { transform: rotate(360deg); } }
+
+/* Botones sobre Bootstrap */
+.btn-cu { background: var(--correo-azul); border-color: var(--correo-azul); color: #fff; font-weight: 600; }
+.btn-cu:hover, .btn-cu:focus { background: #124d98; border-color: #124d98; color: #fff; }
+.btn-cu-light { background: #fff; border: 1px solid var(--correo-azul); color: var(--correo-azul); font-weight: 600; }
+.btn-cu-light:hover { background: #eaf6fc; color: var(--correo-azul); }
+
+/* Responsive */
+@media (max-width: 575.98px) {
+  .cu-otp-boxes input { width: 42px; height: 52px; font-size: 1.25rem; }
+  .cu-otp-boxes { gap: .35rem; }
+  .cu-steps { gap: .25rem; }
+  .cu-step { font-size: .75rem; }
+  .cu-step-line { width: 16px; }
+  .cu-step .num { width: 22px; height: 22px; font-size: .7rem; }
+}

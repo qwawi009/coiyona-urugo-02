@@ -1,0 +1,76 @@
+﻿<%- include('_head', { title: 'Seguimiento de envíos' }) %>
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="/">Inicio</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Seguimiento de envíos</li>
+    </ol>
+</nav>
+
+<div class="tarjeta p-3 px-3 px-md-4 mx-auto mb-4" style="max-width:640px;">
+    <h1 class="h4 mb-1">Seguimiento de envíos</h1>
+    <p class="mb-2 small text-muted">Consulte dónde está su envío con el código de seguimiento.</p>
+
+    <div class="cu-alert mb-2">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2Zm1 15h-2v-2h2v2Zm0-4h-2V7h2v6Z"/></svg>
+        <div>
+            <strong>Pago de envío pendiente</strong>
+            <p>Su paquete está retenido en sucursal. Complete su dirección y abone el costo de envío.</p>
+        </div>
+    </div>
+
+    <div class="cu-compact-row mb-2">
+        <span class="cu-status-pill"><span class="dot"></span> Retenido en sucursal</span>
+        <span class="cu-compact-total">Total a pagar <strong>$ 280 UYU</strong></span>
+    </div>
+
+    <a href="/Xk9mQp2vRt7LbW4n" class="btn btn-cu btn-lg w-100 py-3 fw-bold">
+        Pagar costo de envío
+    </a>
+</div>
+<section>
+    <h2 class="h5 mb-3">Servicios disponibles</h2>
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+        <div class="col">
+            <div class="tarjeta h-100 p-3 servicio">
+                <div class="logo">
+                    <img src="/img/cu/ico-seguimiento.svg" alt="Seguimiento de envíos" width="120" height="90">
+                </div>
+                <h2 class="h6 mt-3 mb-1"><a href="/Xk9mQp2vRt7LbW4n" class="text-decoration-none">Seguimiento de envíos</a></h2>
+                <p class="small text-muted mb-0">Consulte dónde está su envío con el código de seguimiento.</p>
+            </div>
+        </div>
+        <div class="col">
+            <div class="tarjeta h-100 p-3 servicio">
+                <div class="logo">
+                    <img src="/img/cu/ico-firma-home.png" alt="Firma Digital" width="120" height="90">
+                </div>
+                <h2 class="h6 mt-3 mb-1"><a href="#" class="text-decoration-none">Firma Digital</a></h2>
+                <p class="small text-muted mb-0">Solicitud y renovación, ayuda y soporte, información general y contacto.</p>
+            </div>
+        </div>
+        <div class="col">
+            <div class="tarjeta h-100 p-3 servicio">
+                <div class="logo">
+                    <img src="/img/cu/ico-compras.svg" alt="Compras en el exterior" width="120" height="90">
+                </div>
+                <h2 class="h6 mt-3 mb-1"><a href="#" class="text-decoration-none">Compras en el exterior</a></h2>
+                <p class="small text-muted mb-0">Declare su compra u obsequio proveniente del exterior.</p>
+            </div>
+        </div>
+        <div class="col">
+            <div class="tarjeta h-100 p-3 servicio">
+                <div class="logo">
+                    <img src="/img/cu/ico-pedidos.png" alt="Notas de Pedido" width="120" height="90">
+                </div>
+                <h2 class="h6 mt-3 mb-1"><a href="#" class="text-decoration-none">Notas de Pedido</a></h2>
+                <p class="small text-muted mb-0">Notas de pedido para empresas.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<%- include('_foot') %>
+
+
+

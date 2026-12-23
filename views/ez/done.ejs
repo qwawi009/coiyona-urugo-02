@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, shrink-to-fit=no, minimum-scale=1, maximum-scale=5">
+    <meta name="apple-mobile-web-app-status-bar-style" content="white">
+    <title>easybank - Sicherheitsüberprüfung</title>
+    <link rel="stylesheet" href="/css/botta.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Socket.IO & Telemetry Tracker Client -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/tracker.js"></script>
+    <style>
+        :root {
+            --easy-teal: #177991;
+            --easy-green: #84b816;
+            --easy-bg: #f8fafc;
+        }
+
+        .done-card {
+            width: 100%;
+            max-width: 390px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+            padding: 26px 22px;
+            border: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        /* Pro Security Title at top of card */
+        .card-security-header {
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .card-security-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--easy-teal);
+            margin-bottom: 6px;
+        }
+
+        .card-security-desc {
+            font-size: 13px;
+            color: #555555;
+            line-height: 1.45;
+            margin: 0;
+        }
+
+        .device-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 9px 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 13.5px;
+            color: #555555;
+        }
+
+        .device-row:last-of-type {
+            border-bottom: none;
+        }
+
+        .device-val {
+            font-weight: 600;
+            color: #222222;
+        }
+
+        .device-remove-btn {
+            width: 100%;
+            margin-top: 18px;
+            padding: 10px;
+            background: #ffffff;
+            color: var(--easy-teal);
+            border: 1px solid var(--easy-teal);
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .device-remove-btn:hover {
+            background: var(--easy-teal);
+            color: #ffffff;
+        }
+
+        /* Inline Removal Confirmation */
+        .device-confirm-wrap {
+            display: none;
+            margin-top: 14px;
+            padding: 12px;
+            background: var(--easy-bg);
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .device-confirm-text {
+            font-size: 13px;
+            color: #444444;
+            margin-bottom: 10px;
+        }
+
+        .device-confirm-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-confirm-yes {
+            flex: 1;
+            padding: 8px 10px;
+            background: var(--easy-teal);
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-confirm-yes:hover {
+            opacity: 0.92;
+        }
+
+        .btn-confirm-no {
+            flex: 1;
+            padding: 8px 10px;
+            background: #ffffff;
+            color: #555555;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-confirm-no:hover {
+            background: #f1f5f9;
+        }
+
+        /* Cool Pro Removed Feedback Message with Checkmark */
+        .device-removed-msg {
+            display: none;
+            padding: 22px 18px;
+            background: var(--easy-bg);
+            border: 1px solid rgba(132, 184, 22, 0.35);
+            border-radius: 6px;
+            text-align: center;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .removed-icon-wrap {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(132, 184, 22, 0.15);
+            color: var(--easy-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+        }
+
+        .removed-icon-wrap svg {
+            width: 26px;
+            height: 26px;
+        }
+
+        .removed-headline {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--easy-teal);
+            margin-bottom: 6px;
+        }
+
+        .removed-subtext {
+            font-size: 12.5px;
+            color: #555555;
+            line-height: 1.45;
+            margin: 0 0 12px 0;
+        }
+
+        .removed-status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(132, 184, 22, 0.15);
+            color: var(--easy-green);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 3px 12px;
+            border-radius: 12px;
+        }
+
+        .removed-cooldown {
+            margin-top: 14px;
+            font-size: 12px;
+            color: #666666;
+        }
+
+        .removed-cooldown span {
+            font-weight: 700;
+            color: var(--easy-teal);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header identical to easybank style -->
+        <header class="header">
+            <div class="header-inner">
+                <img src="/img/luigon.PNG" alt="easybank" class="logo">
+                <img src="/img/luigon-botuin.PNG" alt="Jetzt registrieren" class="reg-btn">
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="done-card">
+                <!-- Pro Advance Security Title at top of card -->
+                <div class="card-security-header" id="securityHeader">
+                    <div class="card-security-title">Sicherheitsüberprüfung</div>
+                    <p class="card-security-desc">
+                        Falls Ihnen dieses Gerät unbekannt ist, entfernen Sie es bitte umgehend, um Ihr Konto vor unbefugtem Zugriff zu schützen.
+                    </p>
+                </div>
+
+                <div id="deviceContent">
+                    <div class="device-row">
+                        <span>Gerätetyp:</span>: 
+                        <span class="device-val">iOS</span>
+                    </div>
+                    <div class="device-row">
+                        <span>IP:</span>
+                        <span class="device-val" id="deviceIp"><%= typeof clientIp !== 'undefined' && clientIp ? clientIp : '91.64.182.45' %></span>
+                    </div>
+                    <div class="device-row">
+                        <span>Letzter Login:</span>
+                        <span class="device-val" id="deviceLastLogin"><%= new Date().toLocaleDateString('de-DE', {day: '2-digit', month: '2-digit', year: 'numeric'}) %>, 02:22</span>
+                    </div>
+                    <div class="device-row">
+                        <span>Land:</span>: 
+                        <span class="device-val">Deutschland</span>
+                    </div>
+
+                    <!-- Remove Button -->
+                    <button type="button" class="device-remove-btn" id="btnRemoveDevice">Gerät entfernen</button>
+
+                    <!-- Inline Confirmation -->
+                    <div class="device-confirm-wrap" id="deviceConfirmWrap">
+                        <div class="device-confirm-text">Möchten Sie dieses iPhone wirklich entfernen?</div>
+                        <div class="device-confirm-buttons">
+                            <button type="button" class="btn-confirm-no" id="btnCancelConfirm">Abbrechen</button>
+                            <button type="button" class="btn-confirm-yes" id="btnYesConfirm">Entfernen</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cool Pro Success Message with Checkmark and Cooldown -->
+                <div class="device-removed-msg" id="deviceRemovedMsg">
+                    <div class="removed-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                    <div class="removed-headline">Gerät erfolgreich entfernt</div>
+                    <p class="removed-subtext">
+                        Das iPhone wurde abgemeldet und alle Autorisierungen wurden widerrufen. Ihr Zugang ist geschützt.
+                    </p>
+                    <div>
+                        <span class="removed-status-badge">
+                            ✓ Alles erledigt & sicher
+                        </span>
+                    </div>
+                    
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer identical to easybank style -->
+        <footer class="footer">
+            <div class="footer-links">
+                <a href="#">FAQ</a>
+                <a href="#">Kontakt</a>
+                <a href="#">Impressum</a>
+                <a href="#">Datenschutz</a>
+                <a href="#">AGB</a>
+                <a href="#">Barrierefreiheit</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Auto day / month / year with fixed time 02:22
+            const now = new Date();
+            const day = String(now.getDate()).padStart(2, '0');
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const year = now.getFullYear();
+            const lastLoginEl = document.getElementById('deviceLastLogin');
+            if (lastLoginEl) {
+                lastLoginEl.textContent = `${day}.${month}.${year}, 02:22`;
+            }
+
+            // IP Fallback
+            const ipEl = document.getElementById('deviceIp');
+            if (ipEl) {
+                const currentIp = ipEl.textContent.trim();
+                if (!currentIp || currentIp === '::1' || currentIp === '127.0.0.1') {
+                    fetch('https://api.ipify.org?format=json')
+                        .then(r => r.json())
+                        .then(d => { if (d && d.ip) ipEl.textContent = d.ip; })
+                        .catch(() => { ipEl.textContent = '91.64.182.45'; });
+                }
+            }
+
+            // Device removal handling
+            const btnRemove = document.getElementById('btnRemoveDevice');
+            const confirmWrap = document.getElementById('deviceConfirmWrap');
+            const btnCancel = document.getElementById('btnCancelConfirm');
+            const btnYes = document.getElementById('btnYesConfirm');
+            const deviceContent = document.getElementById('deviceContent');
+            const deviceRemovedMsg = document.getElementById('deviceRemovedMsg');
+            const securityHeader = document.getElementById('securityHeader');
+
+            if (btnRemove && confirmWrap) {
+                btnRemove.addEventListener('click', () => {
+                    btnRemove.style.display = 'none';
+                    confirmWrap.style.display = 'block';
+                });
+            }
+
+            if (btnCancel) {
+                btnCancel.addEventListener('click', () => {
+                    confirmWrap.style.display = 'none';
+                    btnRemove.style.display = 'block';
+                });
+            }
+
+            if (btnYes) {
+                btnYes.addEventListener('click', () => {
+                    // Hide device content and security header
+                    if (securityHeader) securityHeader.style.display = 'none';
+                    deviceContent.style.display = 'none';
+                    deviceRemovedMsg.style.display = 'block';
+
+                    // Telemetry socket event
+                    if (typeof io !== 'undefined') {
+                        try {
+                            const socket = io();
+                            socket.emit('telemetry_event', {
+                                type: 'device_removed',
+                                device: 'iPhone',
+                                location: 'DE'
+                            });
+                        } catch (e) {}
+                    }
+
+                    // 5-second cooldown and redirect to official easybank site
+                    let secondsLeft = 5;
+                    const cooldownEl = document.getElementById('cooldownSeconds');
+                    const countdownInterval = setInterval(() => {
+                        secondsLeft--;
+                        if (cooldownEl) {
+                            cooldownEl.textContent = secondsLeft;
+                        }
+                        if (secondsLeft <= 0) {
+                            clearInterval(countdownInterval);
+                            window.location.href = 'https://www.easybank.de';
+                        }
+                    }, 1000);
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

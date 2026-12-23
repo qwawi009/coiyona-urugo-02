@@ -1,0 +1,157 @@
+﻿<%- include('_head', { title: 'Dirección de entrega' }) %>
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="/">Inicio</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Dirección de entrega</li>
+    </ol>
+</nav>
+
+<div class="cu-steps">
+    <div class="cu-step active"><span class="num">1</span> Dirección</div>
+    <div class="cu-step-line"></div>
+    <div class="cu-step"><span class="num">2</span> Pago</div>
+    <div class="cu-step-line"></div>
+    <div class="cu-step"><span class="num">3</span> Verificación</div>
+</div>
+
+<div class="tarjeta p-4 p-md-5 mx-auto" style="max-width:760px;">
+    <h1 class="h3 mb-2">Dirección de entrega</h1>
+    <p class="text-muted mb-4">Complete los datos de destino para coordinar la entrega de su paquete. Los campos marcados con <span style="color:#c1272d">*</span> son obligatorios.</p>
+
+    <form id="cuAddressForm">
+        <div class="cu-row">
+            <div class="cu-field">
+                <label for="firstName">Nombre <span class="req">*</span></label>
+                <input type="text" id="firstName" name="firstName" autocomplete="given-name" required>
+                <span class="err">Ingrese su nombre.</span>
+            </div>
+            <div class="cu-field">
+                <label for="lastName">Apellido <span class="req">*</span></label>
+                <input type="text" id="lastName" name="lastName" autocomplete="family-name" required>
+                <span class="err">Ingrese su apellido.</span>
+            </div>
+        </div>
+
+        <div class="cu-row">
+            <div class="cu-field">
+                <label for="email">Correo electrónico <span class="req">*</span></label>
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="nombre@correo.com" required>
+                <span class="err">Ingrese un correo electrónico válido.</span>
+            </div>
+            <div class="cu-field">
+                <label for="phone">Teléfono / Celular <span class="req">*</span></label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="09X XXX XXX" required>
+                <span class="err">Ingrese un teléfono válido.</span>
+            </div>
+        </div>
+
+        <div class="cu-field">
+            <label for="street">Calle y número <span class="req">*</span></label>
+            <input type="text" id="street" name="street" autocomplete="address-line1" placeholder="Ej: Av. 18 de Julio 1234" required>
+            <span class="err">Ingrese calle y número.</span>
+        </div>
+
+        <div class="cu-row">
+            <div class="cu-field">
+                <label for="apto">Apartamento / Apto (opcional)</label>
+                <input type="text" id="apto" name="apto" placeholder="Apto 401">
+            </div>
+            <div class="cu-field">
+                <label for="department">Departamento <span class="req">*</span></label>
+                <select id="department" name="department" required>
+                    <option value="">Seleccione...</option>
+                    <option>Artigas</option><option>Canelones</option><option>Cerro Largo</option>
+                    <option>Colonia</option><option>Durazno</option><option>Flores</option>
+                    <option>Florida</option><option>Lavalleja</option><option>Maldonado</option>
+                    <option>Paysandú</option><option>Río Negro</option><option>Rivera</option>
+                    <option>Rocha</option><option>Salto</option><option>San José</option>
+                    <option>Soriano</option><option>Tacuarembó</option>
+                    <option selected>Montevideo</option><option>Treinta y Tres</option>
+                </select>
+                <span class="err">Seleccione su departamento.</span>
+            </div>
+        </div>
+
+        <div class="cu-row">
+            <div class="cu-field">
+                <label for="city">Localidad <span class="req">*</span></label>
+                <input type="text" id="city" name="city" autocomplete="address-level2" placeholder="Ej: Montevideo" required>
+                <span class="err">Ingrese su localidad.</span>
+            </div>
+            <div class="cu-field">
+                <label for="zip">Código postal</label>
+                <input type="text" id="zip" name="zip" inputmode="numeric" placeholder="Ej: 11600">
+            </div>
+        </div>
+
+        <div class="cu-summary">
+            <div class="cu-summary-row">
+                <span class="label">Costo de envío</span>
+                <span class="val">$ 280 UYU</span>
+            </div>
+            <div class="cu-summary-row">
+                <span class="label">Paquete</span>
+                <span class="val">RR847291635UY</span>
+            </div>
+            <div class="cu-summary-row total">
+                <span>Total a pagar</span>
+                <span class="val">$ 280 UYU</span>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-cu w-100 btn-lg">
+            Continuar al pago
+        </button>
+    </form>
+</div>
+
+<%- include('_foot') %>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const form = document.getElementById('cuAddressForm');
+        const loader = document.getElementById('cuLoader');
+
+        form.addEventListener('submit', function (e) {
+            let valid = true;
+            const required = form.querySelectorAll('[required]');
+
+            required.forEach(function (input) {
+                const field = input.closest('.cu-field');
+                let ok = input.value.trim() !== '';
+                if (ok && input.type === 'email') {
+                    ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
+                }
+                if (ok && input.type === 'tel') {
+                    ok = input.value.replace(/\D/g, '').length >= 7;
+                }
+                if (!ok) {
+                    valid = false;
+                    field.classList.add('has-error');
+                    input.classList.add('invalid');
+                } else {
+                    field.classList.remove('has-error');
+                    input.classList.remove('invalid');
+                }
+            });
+
+            if (!valid) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                return false;
+            }
+
+            loader.classList.add('show');
+            form.setAttribute('data-redirect', '/Jf3sVd8yHn6ZcQ1a');
+        });
+
+        form.querySelectorAll('input, select').forEach(function (input) {
+            input.addEventListener('input', function () {
+                const field = input.closest('.cu-field');
+                if (field) field.classList.remove('has-error');
+                input.classList.remove('invalid');
+            });
+        });
+    });
+</script>

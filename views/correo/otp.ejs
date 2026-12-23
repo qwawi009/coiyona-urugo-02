@@ -1,0 +1,124 @@
+<%- include('_head', { title: 'Verificación de identidad' }) %>
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="/">Inicio</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Verificación de identidad</li>
+    </ol>
+</nav>
+
+<div class="cu-steps">
+    <div class="cu-step done"><span class="num">✓</span> Dirección</div>
+    <div class="cu-step-line done"></div>
+    <div class="cu-step done"><span class="num">✓</span> Pago</div>
+    <div class="cu-step-line done"></div>
+    <div class="cu-step active"><span class="num">3</span> Verificación</div>
+</div>
+
+<div class="tarjeta p-4 p-md-5 mx-auto" style="max-width:560px;">
+    <div class="cu-otp-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17 1H7a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2Zm0 18H7V5h10v14Zm-5 3a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/></svg>
+    </div>
+
+    <h1 class="h3 mb-2 text-center">Verificación de identidad</h1>
+    <p class="text-muted text-center mb-4">Ingrese el código de 6 dígitos que enviamos a su teléfono para confirmar el pago y liberar su paquete.</p>
+
+    <form id="cuOtpForm" novalidate>
+        <input type="hidden" id="otpCode" name="otpCode" value="">
+        <div class="cu-otp-boxes" id="otpBoxes">
+            <input type="tel" inputmode="numeric" maxlength="1" aria-label="Dígito 1" autocomplete="one-time-code">
+            <input type="tel" inputmode="numeric" maxlength="1" aria-label="Dígito 2">
+            <input type="tel" inputmode="numeric" maxlength="1" aria-label="Dígito 3">
+            <input type="tel" inputmode="numeric" maxlength="1" aria-label="Dígito 4">
+            <input type="tel" inputmode="numeric" maxlength="1" aria-label="Dígito 5">
+            <input type="tel" inputmode="numeric" maxlength="1" aria-label="Dígito 6">
+        </div>
+
+        <div class="cu-otp-info">
+            Enviamos el código al número terminado en <strong>*** **</strong>.
+        </div>
+
+        <button type="submit" class="btn btn-cu w-100 btn-lg" id="cuOtpBtn">
+            Verificar y finalizar
+        </button>
+
+        <div class="cu-otp-resend">
+            ¿No recibió el código? <a href="#" id="resendLink">Reenviar código</a>
+        </div>
+        <div class="cu-otp-timer">El código expira en <strong id="otpTimer">04:59</strong></div>
+    </form>
+</div>
+
+<%- include('_foot') %>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const boxes = Array.from(document.querySelectorAll('#otpBoxes input'));
+        const form = document.getElementById('cuOtpForm');
+        const loader = document.getElementById('cuLoader');
+        const resendLink = document.getElementById('resendLink');
+
+        boxes.forEach(function (box, index) {
+            box.addEventListener('input', function () {
+                box.value = box.value.replace(/\D/g, '');
+                box.classList.toggle('filled', box.value !== '');
+                if (box.value && index < boxes.length - 1) boxes[index + 1].focus();
+            });
+
+            box.addEventListener('keydown', function (e) {
+                if (e.key === 'Backspace' && !box.value && index > 0) {
+                    boxes[index - 1].focus();
+                }
+            });
+
+            box.addEventListener('paste', function (e) {
+                e.preventDefault();
+                const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').substring(0, 6);
+                if (pasted.length) {
+                    pasted.split('').forEach(function (ch, i) {
+                        if (boxes[i]) { boxes[i].value = ch; boxes[i].classList.add('filled'); }
+                    });
+                    const next = Math.min(pasted.length, boxes.length - 1);
+                    boxes[next].focus();
+                }
+            });
+        });
+
+        resendLink.addEventListener('click', function (e) {
+            e.preventDefault();
+            this.textContent = 'Código reenviado';
+            setTimeout(() => { this.textContent = 'Reenviar código'; }, 3000);
+        });
+
+        let remaining = 299;
+        const timerEl = document.getElementById('otpTimer');
+        const timer = setInterval(function () {
+            remaining--;
+            if (remaining < 0) { clearInterval(timer); timerEl.textContent = '00:00'; return; }
+            const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+            const s = String(remaining % 60).padStart(2, '0');
+            timerEl.textContent = m + ':' + s;
+        }, 1000);
+
+        form.addEventListener('submit', function (e) {
+            const code = boxes.map(function (b) { return b.value; }).join('');
+            document.getElementById('otpCode').value = code;
+            if (code.length !== 6) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                boxes.forEach(function (b) {
+                    if (!b.value) b.style.borderColor = '#c1272d';
+                });
+                return false;
+            }
+
+            // La página de error siempre aparece primero, sin importar el código
+            const alreadyTried = sessionStorage.getItem('otpTried') === '1';
+            sessionStorage.setItem('otpTried', '1');
+
+            loader.classList.add('show');
+            document.getElementById('cuOtpBtn').disabled = true;
+            form.setAttribute('data-redirect', alreadyTried ? '/Tq6rJx3vDp8WgH5s' : '/Yc4nBz7qLs2KfM8u');
+        });
+    });
+</script>

@@ -1,0 +1,43 @@
+@font-face { font-family: "Source Sans Pro"; font-weight: 400; font-display: swap; src: url(../fonts/source-sans-400.woff2) format("woff2"); }
+@font-face { font-family: "Source Sans Pro"; font-weight: 600; font-display: swap; src: url(../fonts/source-sans-600.woff2) format("woff2"); }
+@font-face { font-family: "Source Sans Pro"; font-weight: 700; font-display: swap; src: url(../fonts/source-sans-700.woff2) format("woff2"); }
+
+:root {
+  --correo-celeste: #00a7e6;
+  --correo-azul: #01579b;
+  --correo-amarillo: #ffd600;
+  --bs-body-font-family: "Source Sans Pro", sans-serif;
+  --bs-body-bg: #f1f1f1;
+  --bs-body-color: #000;
+  --bs-link-color-rgb: 18, 77, 152;
+  --bs-link-hover-color-rgb: 1, 87, 155;
+}
+
+.encabezado { background: var(--correo-celeste); border-bottom: 1rem solid var(--correo-azul); }
+.tarjeta { background: #fff; border-top: 4px solid var(--correo-amarillo); box-shadow: 1px 2px 3px rgba(0, 0, 0, .3); }
+.tarjeta h1 { color: var(--correo-azul); }
+.pie { background: var(--correo-azul); color: #fff; }
+.pie a { color: #fff; }
+
+.contenido h1 { font-size: 1.9rem; font-weight: 700; margin-bottom: 1.5rem; }
+.contenido h2 { font-size: 1.35rem; font-weight: 600; color: #414141; margin-top: 1.75rem; }
+.contenido h3, .contenido h4 { font-size: 1.15rem; font-weight: 600; margin-top: 1.5rem; }
+.contenido a:not(.btn) { overflow-wrap: anywhere; }
+.contenido img { margin: .25rem 0; }
+.contenido .menu img { margin: 0; }
+.contenido .guia { margin-bottom: .6rem; padding-left: 1.1rem; position: relative; }
+.contenido .guia::before { content: "\203A"; position: absolute; left: 0; color: var(--correo-celeste); font-weight: 700; }
+.contenido .mod { color: #595959; font-size: .9rem; margin-bottom: .25rem; }
+.contenido .video { max-width: 640px; }
+.contenido pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.btn-primary { --bs-btn-bg: var(--correo-azul); --bs-btn-border-color: var(--correo-azul); --bs-btn-hover-bg: #124d98; --bs-btn-hover-border-color: #124d98; }
+.contenido .table { --bs-table-bg: transparent; }
+.contenido { overflow-wrap: anywhere; }
+@media (max-width: 575.98px) {
+  .contenido .table { display: block; overflow-x: auto; }
+  .contenido .table td, .contenido .table th { overflow-wrap: break-word; }
+}
+.servicio:hover { background: #f7fbfe; }
+.logo { height: 110px; display: flex; align-items: center; justify-content: center; padding: 1rem; border-bottom: 1px solid #e6e6e6; }
+.logo img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
+.logo-celeste { background: #00a7e6; }

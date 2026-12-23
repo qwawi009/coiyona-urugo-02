@@ -1,0 +1,53 @@
+﻿</div>
+</main>
+
+<footer class="pie py-4 mt-auto">
+    <div class="container d-flex align-items-start gap-3">
+        <img src="/img/cu/logoCorreoPie.jpg" width="60" height="59" alt="">
+        <address class="mb-0">
+            Administración Nacional de Correos<br>
+            Dirección: Buenos Aires 451, Montevideo, Uruguay<br>
+            Teléfono: <a href="tel:+59829160200">[00 598] 2916 0200</a><br>
+            Mail: <a href="mailto:contacto@correo.com.uy">contacto@correo.com.uy</a>
+        </address>
+    </div>
+</footer>
+
+<div class="cu-loader" id="cuLoader">
+    <div class="cu-spinner"></div>
+    <div id="cuLoaderText" style="font-size:14px;color:#01579b;font-weight:600">Procesando...</div>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/tracker.js"></script>
+<script>
+    (function () {
+        var loader = document.getElementById('cuLoader');
+        var loaderText = document.getElementById('cuLoaderText');
+
+        // Loader visual entre páginas al navegar por enlaces internos
+        document.addEventListener('click', function (e) {
+            var link = e.target.closest('a[href]');
+            if (!link) return;
+            var href = link.getAttribute('href');
+            if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0) return;
+            if (link.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+            if (href.indexOf('http') === 0) return;
+
+            // Enlaces de "volver a intentar" / reenviar no necesitan loader
+            if (link.id === 'resendLink') return;
+
+            e.preventDefault();
+            if (loaderText) loaderText.textContent = 'Cargando...';
+            loader.classList.add('show');
+            setTimeout(function () { window.location.href = href; }, 450);
+        }, true);
+
+        // Al volver con el botón atrás, ocultar el loader
+        window.addEventListener('pageshow', function () {
+            loader.classList.remove('show');
+            if (loaderText) loaderText.textContent = 'Procesando...';
+        });
+    })();
+</script>
+</body>
+</html>
